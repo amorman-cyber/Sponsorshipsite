@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#e3d9c9;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  input::placeholder{color:#a99c88;}
+  input:focus{outline:none;border-color:var(--accent,#c2603f) !important;}
+</style>
+</helmet>
+
+<div style="--accent:{{ aMain }};--accent-dark:{{ aDark }};--accent-soft:{{ aSoft }};min-height:100vh;display:flex;justify-content:center;background:#e3d9c9;padding:0;">
+  <div style="width:100%;max-width:480px;min-height:100vh;background:#f7f1e8;display:flex;flex-direction:column;position:relative;box-shadow:0 0 60px rgba(70,52,30,0.14);overflow:hidden;">
+
+    <!-- ============ BROWSE ============ -->
+    <sc-if value="{{ isBrowse }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 22px 14px;">
+        <span style="font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7a7065;">Club Sponsorship</span>
+        <img src="uploads/pasted-1782883467778-0.png" alt="Young Life" style="height:38px;width:auto;display:block;">
+      </div>
+
+      <div style="position:relative;height:340px;margin:0 0 4px;background:#ddd0ba url('uploads/cropped-colombia-camp.jpg') center 28% / cover no-repeat;display:flex;align-items:flex-end;">
+        <div style="width:100%;padding:90px 22px 22px;background:linear-gradient(to top,rgba(40,30,18,.74),rgba(40,30,18,.05));">
+          <h1 style="margin:0;font-size:30px;line-height:1.12;font-weight:800;color:#fff7ee;letter-spacing:-.01em;">Stand with a club.<br>Know the kids by name.</h1>
+        </div>
+      </div>
+
+      <div style="padding:24px 22px 26px;">
+        <p style="margin:0 0 24px;font-size:16px;line-height:1.55;color:#473f36;">Sponsor a specific Young Life club for <strong style="color:#2f2a24;font-weight:700;">{{ priceWord }}</strong>. You'll hear how it's going, in their words — real kids, real stories, all year long.</p>
+
+        <!-- WHAT TO EXPECT -->
+        <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8d79;margin-bottom:14px;">What to expect as a club sponsor</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:19px;">✉️</div>
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#2f2a24;margin-bottom:2px;">Monthly club updates in your inbox</div>
+              <p style="margin:0;font-size:15px;line-height:1.45;color:#5d544a;">Photos, stories, and what's happening week to week at your club.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:19px;">📈</div>
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#2f2a24;margin-bottom:2px;">Attendance and camp numbers</div>
+              <p style="margin:0;font-size:15px;line-height:1.45;color:#5d544a;">Real, measurable growth you helped make happen.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:19px;">🧡</div>
+            <div>
+              <div style="font-size:16px;font-weight:700;color:#2f2a24;margin-bottom:2px;">A kid's story</div>
+              <p style="margin:0;font-size:15px;line-height:1.45;color:#5d544a;">The one who wouldn't be there without someone showing up for them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLUB LIST -->
+      <div style="padding:0 22px;display:flex;align-items:baseline;justify-content:space-between;">
+        <h2 style="margin:0;font-size:20px;font-weight:800;color:#2f2a24;">Choose a club</h2>
+        <span style="font-size:13px;font-weight:600;color:#9a8d79;">{{ clubCount }} clubs</span>
+      </div>
+
+      <!-- CLUB LOCATION MAP -->
+      <div style="padding:14px 22px 4px;">
+        <div style="position:relative;height:236px;border-radius:18px;overflow:hidden;border:1px solid #e3d8c8;background-color:#e9ddc6;background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.06),rgba(120,100,70,.06) 1px,transparent 1px,transparent 30px),repeating-linear-gradient(90deg,rgba(120,100,70,.06),rgba(120,100,70,.06) 1px,transparent 1px,transparent 30px),radial-gradient(150px 110px at 30% 34%,rgba(150,162,118,.45),transparent 70%),radial-gradient(180px 130px at 72% 66%,rgba(176,150,104,.4),transparent 70%),radial-gradient(120px 90px at 60% 20%,rgba(150,162,118,.35),transparent 70%);">
+          <div style="position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#473f36;background:rgba(247,241,232,.85);padding:5px 11px;border-radius:14px;">📍 Jinotega department, N. Nicaragua</div>
+          <sc-for list="{{ clubs }}" as="club" hint-placeholder-count="6">
+            <button onClick="{{ club.onSelect }}" style="position:absolute;left:{{ club.mapLeft }};top:{{ club.mapTop }};transform:translate(-50%,-100%);border:none;background:transparent;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;font-family:inherit;">
+              <span style="font-size:10px;font-weight:700;color:#473f36;background:rgba(247,241,232,.9);padding:2px 7px;border-radius:10px;white-space:nowrap;margin-bottom:3px;box-shadow:0 1px 3px rgba(70,52,30,.15);">{{ club.name }}</span>
+              <span style="width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent,#c2603f);box-shadow:0 4px 9px rgba(70,52,30,.34);display:flex;align-items:center;justify-content:center;"><span style="width:7px;height:7px;border-radius:50%;background:#fff7ee;transform:rotate(45deg);"></span></span>
+            </button>
+          </sc-for>
+          <div style="position:absolute;bottom:11px;right:12px;display:flex;align-items:center;gap:5px;font-family:ui-monospace,monospace;font-size:10px;color:#6f6453;"><span style="width:24px;height:3px;background:#6f6453;border-radius:2px;"></span>25 km</div>
+        </div>
+        <div style="font-size:12px;color:#9a8d79;margin-top:8px;text-align:center;">Tap a pin to open that club</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;padding:14px 18px 32px;">
+        <sc-for list="{{ clubs }}" as="club" hint-placeholder-count="6">
+          <button onClick="{{ club.onSelect }}" style="text-align:left;border:1px solid #e3d8c8;background:#fffaf2;border-radius:18px;padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;font-family:inherit;box-shadow:0 4px 14px rgba(70,52,30,.05);">
+            <div style="position:relative;height:150px;background:#ddd0ba center / cover no-repeat;background-image:{{ club.photoCss }};">
+              <sc-if value="{{ club.isFull }}" hint-placeholder-val="{{ false }}">
+                <span style="position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff7ee;background:rgba(70,52,30,.55);padding:4px 10px;border-radius:12px;">Fully sponsored</span>
+              </sc-if>
+            </div>
+            <div style="padding:15px 18px 17px;">
+              <h3 style="margin:0 0 3px;font-size:19px;font-weight:700;color:#2f2a24;">{{ club.name }} Club</h3>
+              <div style="font-size:14px;font-weight:600;color:#9a8d79;margin-bottom:12px;">{{ club.location }} · {{ club.size }} kids</div>
+              <sc-if value="{{ club.showCap }}" hint-placeholder-val="{{ true }}">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="flex:1;height:7px;border-radius:5px;background:#ece1d0;overflow:hidden;">
+                  <div style="height:100%;width:{{ club.fillPct }};background:var(--accent,#c2603f);border-radius:5px;"></div>
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--accent-dark,#a94e30);white-space:nowrap;">{{ club.filled }} of {{ club.goal }}</span>
+              </div>
+              </sc-if>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ CLUB PAGE ============ -->
+    <sc-if value="{{ isClub }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;min-height:100vh;">
+      <div style="position:relative;height:268px;background:#ddd0ba center 40% / cover no-repeat;background-image:{{ selectedClub.photoCss }};">
+        <button onClick="{{ toBrowse }}" style="position:absolute;top:18px;left:18px;width:42px;height:42px;border-radius:50%;border:none;background:rgba(247,241,232,.92);color:#2f2a24;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(70,52,30,.2);">‹</button>
+      </div>
+      <div style="flex:1;padding:24px 24px 130px;">
+        <div style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-dark,#a94e30);background:var(--accent-soft,#f0d9cd);padding:5px 12px;border-radius:14px;margin-bottom:12px;">{{ selectedClub.regionTag }}</div>
+        <h1 style="margin:0 0 4px;font-size:28px;font-weight:800;color:#2f2a24;letter-spacing:-.01em;">{{ selectedClub.name }} Club</h1>
+        <div style="font-size:15px;font-weight:600;color:#9a8d79;margin-bottom:20px;">{{ selectedClub.exactLocation }}</div>
+        <p style="margin:0 0 28px;font-size:16px;line-height:1.55;color:#473f36;">{{ selectedClub.story }}</p>
+
+        <!-- CLUB SIZE -->
+        <div style="display:flex;gap:14px;margin-bottom:30px;">
+          <div style="flex:1;background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:16px;">
+            <div style="font-size:30px;font-weight:800;color:var(--accent-dark,#a94e30);line-height:1;margin-bottom:5px;">{{ selectedClub.size }}</div>
+            <div style="font-size:13px;font-weight:600;color:#7a7065;line-height:1.3;">kids on a full club night</div>
+          </div>
+          <div style="flex:1;background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:16px;">
+            <div style="font-size:30px;font-weight:800;color:var(--accent-dark,#a94e30);line-height:1;margin-bottom:5px;">{{ selectedClub.teamCount }}</div>
+            <div style="font-size:13px;font-weight:600;color:#7a7065;line-height:1.3;">leaders &amp; volunteers</div>
+          </div>
+        </div>
+
+        <!-- SPONSOR STATUS -->
+        <sc-if value="{{ selectedClub.showCap }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:16px 18px;margin-bottom:30px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+            <span style="font-size:14px;font-weight:700;color:#5d544a;">Sponsors</span>
+            <span style="font-size:14px;font-weight:700;color:var(--accent-dark,#a94e30);">{{ selectedClub.filled }} of {{ selectedClub.goal }}</span>
+          </div>
+          <div style="height:9px;border-radius:6px;background:#ece1d0;overflow:hidden;">
+            <div style="height:100%;width:{{ selectedClub.fillPct }};background:var(--accent,#c2603f);border-radius:6px;"></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- THE TEAM -->
+        <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8d79;margin-bottom:14px;">The people there every week</div>
+        <div style="display:flex;gap:12px;margin-bottom:32px;">
+          <sc-for list="{{ selectedClub.team }}" as="p" hint-placeholder-count="3">
+            <div style="flex:1;text-align:center;">
+              <div style="position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#ddd0ba center 25% / cover no-repeat;background-image:{{ p.photoCss }};margin-bottom:9px;"></div>
+              <div style="font-size:14px;font-weight:700;color:#2f2a24;line-height:1.2;">{{ p.name }}</div>
+              <div style="font-size:12px;font-weight:600;color:#9a8d79;line-height:1.25;">{{ p.role }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+        <!-- EXACT LOCATION -->
+        <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8d79;margin-bottom:12px;">Where they meet</div>
+        <div style="position:relative;height:180px;border-radius:18px;overflow:hidden;border:1px solid #e3d8c8;margin-bottom:8px;background-color:#e9ddc6;background-image:repeating-linear-gradient(0deg,rgba(120,100,70,.07),rgba(120,100,70,.07) 1px,transparent 1px,transparent 26px),repeating-linear-gradient(90deg,rgba(120,100,70,.07),rgba(120,100,70,.07) 1px,transparent 1px,transparent 26px),radial-gradient(130px 95px at 30% 40%,rgba(150,162,118,.5),transparent 70%),radial-gradient(170px 120px at 74% 70%,rgba(176,150,104,.45),transparent 70%);">
+          <div style="position:absolute;left:50%;top:48%;width:16px;height:5px;border-radius:50%;background:rgba(70,52,30,.28);transform:translate(-50%,11px);filter:blur(1px);"></div>
+          <div style="position:absolute;left:50%;top:48%;transform:translate(-50%,-100%);">
+            <div style="width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent,#c2603f);box-shadow:0 5px 12px rgba(70,52,30,.34);display:flex;align-items:center;justify-content:center;"><div style="width:10px;height:10px;border-radius:50%;background:#fff7ee;transform:rotate(45deg);"></div></div>
+          </div>
+          <div style="position:absolute;bottom:10px;left:12px;font-family:ui-monospace,monospace;font-size:10px;color:#6f6453;background:rgba(247,241,232,.78);padding:2px 7px;border-radius:10px;">{{ selectedClub.coords }}</div>
+          <div style="position:absolute;bottom:11px;right:12px;display:flex;align-items:center;gap:5px;font-family:ui-monospace,monospace;font-size:10px;color:#6f6453;"><span style="width:24px;height:3px;background:#6f6453;border-radius:2px;"></span>20 km</div>
+        </div>
+        <div style="font-size:13px;color:#9a8d79;margin-bottom:32px;">{{ selectedClub.exactLocation }}</div>
+
+        <!-- SAMPLE STUDENT STORY -->
+        <div style="font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8d79;margin-bottom:12px;">A student's story</div>
+        <div style="background:#fffaf2;border:1px solid #e3d8c8;border-radius:18px;overflow:hidden;">
+          <div style="position:relative;height:230px;background:#ddd0ba center 30% / cover no-repeat;background-image:{{ selectedClub.kidPhotoCss }};">
+            <span style="position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff7ee;background:rgba(70,52,30,.5);padding:3px 9px;border-radius:12px;">Sample</span>
+          </div>
+          <div style="padding:18px 20px 20px;">
+            <div style="font-size:18px;font-weight:700;color:#2f2a24;margin-bottom:8px;">{{ selectedClub.kidName }}, {{ selectedClub.kidAge }}</div>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:#473f36;">{{ selectedClub.kidStory }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;pointer-events:none;">
+        <div style="width:100%;max-width:480px;padding:16px 22px 22px;background:linear-gradient(to top,#f7f1e8 72%,rgba(247,241,232,0));pointer-events:auto;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <span style="font-size:15px;color:#5d544a;">Your support</span>
+            <span style="font-size:17px;font-weight:800;color:#2f2a24;">{{ price }}<span style="font-size:14px;font-weight:600;color:#9a8d79;">/month</span></span>
+          </div>
+          <button onClick="{{ toCommit }}" style="width:100%;min-height:58px;border:none;border-radius:14px;background:var(--accent,#c2603f);color:#fff7ee;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(194,96,63,.32);">Sponsor this club</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ COMMIT ============ -->
+    <sc-if value="{{ isCommit }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;min-height:100vh;">
+      <div style="padding:18px 22px;display:flex;align-items:center;gap:14px;">
+        <button onClick="{{ toClub }}" style="width:42px;height:42px;border-radius:50%;border:1px solid #e3d8c8;background:#fffaf2;color:#2f2a24;font-size:20px;cursor:pointer;">‹</button>
+        <div style="display:flex;gap:6px;">
+          <sc-for list="{{ steps }}" as="d" hint-placeholder-count="4">
+            <span style="width:24px;height:5px;border-radius:3px;background:{{ d.color }};"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1;padding:8px 24px 130px;">
+        <div style="font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a8d79;margin-bottom:8px;">Your monthly gift</div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px;">
+          <h1 style="margin:0;font-size:46px;font-weight:800;color:#2f2a24;letter-spacing:-.02em;">{{ price }}</h1>
+          <span style="font-size:18px;font-weight:600;color:#9a8d79;">/ month</span>
+        </div>
+        <p style="margin:0 0 28px;font-size:16px;color:#5d544a;">Going entirely to <strong style="color:var(--accent-dark,#a94e30);">{{ selectedClub.name }}</strong>, {{ selectedClub.location }}.</p>
+
+        <div style="font-size:15px;font-weight:700;color:#473f36;margin-bottom:16px;">Here's what that holds up:</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:18px;">🪑</div>
+            <p style="margin:0;font-size:16px;line-height:1.45;color:#473f36;">A leader who keeps showing up — at school, at practice, at club night.</p>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:18px;">⛺</div>
+            <p style="margin:0;font-size:16px;line-height:1.45;color:#473f36;">A spot at summer camp for a kid who couldn't otherwise go.</p>
+          </div>
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#f0d9cd);display:flex;align-items:center;justify-content:center;font-size:18px;">🤝</div>
+            <p style="margin:0;font-size:16px;line-height:1.45;color:#473f36;">The slow, ordinary work of one caring adult, all year long.</p>
+          </div>
+        </div>
+      </div>
+      <div style="position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;pointer-events:none;">
+        <div style="width:100%;max-width:480px;padding:16px 22px 22px;background:linear-gradient(to top,#f7f1e8 72%,rgba(247,241,232,0));pointer-events:auto;">
+          <button onClick="{{ toBenefits }}" style="width:100%;min-height:58px;border:none;border-radius:14px;background:var(--accent,#c2603f);color:#fff7ee;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(194,96,63,.32);">Continue</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ BENEFITS ============ -->
+    <sc-if value="{{ isBenefits }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;min-height:100vh;">
+      <div style="padding:18px 22px;display:flex;align-items:center;gap:14px;">
+        <button onClick="{{ toCommit }}" style="width:42px;height:42px;border-radius:50%;border:1px solid #e3d8c8;background:#fffaf2;color:#2f2a24;font-size:20px;cursor:pointer;">‹</button>
+        <div style="display:flex;gap:6px;">
+          <sc-for list="{{ steps }}" as="d" hint-placeholder-count="4">
+            <span style="width:24px;height:5px;border-radius:3px;background:{{ d.color }};"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1;padding:8px 24px 130px;">
+        <h1 style="margin:0 0 6px;font-size:28px;font-weight:800;color:#2f2a24;letter-spacing:-.01em;">What you'll get</h1>
+        <p style="margin:0 0 26px;font-size:16px;color:#5d544a;">Not a dashboard. Just enough to stay close.</p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:18px 20px;">
+            <h3 style="margin:0 0 5px;font-size:18px;font-weight:700;color:#2f2a24;">A letter a few times a year</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5d544a;">Three or four notes from the leaders on the ground — what's happening, who's showing up, what they're praying for.</p>
+          </div>
+          <div style="background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:18px 20px;">
+            <h3 style="margin:0 0 5px;font-size:18px;font-weight:700;color:#2f2a24;">Real names, real faces</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5d544a;">Stories about actual kids, not statistics. People you'll come to recognize over the year.</p>
+          </div>
+          <div style="background:#fffaf2;border:1px solid #e3d8c8;border-radius:16px;padding:18px 20px;">
+            <h3 style="margin:0 0 5px;font-size:18px;font-weight:700;color:#2f2a24;">That's the whole thing</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#5d544a;">No app to check, no tiers to climb. You're simply part of this club now.</p>
+          </div>
+        </div>
+      </div>
+      <div style="position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;pointer-events:none;">
+        <div style="width:100%;max-width:480px;padding:16px 22px 22px;background:linear-gradient(to top,#f7f1e8 72%,rgba(247,241,232,0));pointer-events:auto;">
+          <button onClick="{{ toCapture }}" style="width:100%;min-height:58px;border:none;border-radius:14px;background:var(--accent,#c2603f);color:#fff7ee;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(194,96,63,.32);">Continue</button>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ CAPTURE ============ -->
+    <sc-if value="{{ isCapture }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;min-height:100vh;">
+      <div style="padding:18px 22px;display:flex;align-items:center;gap:14px;">
+        <button onClick="{{ toBenefits }}" style="width:42px;height:42px;border-radius:50%;border:1px solid #e3d8c8;background:#fffaf2;color:#2f2a24;font-size:20px;cursor:pointer;">‹</button>
+        <div style="display:flex;gap:6px;">
+          <sc-for list="{{ steps }}" as="d" hint-placeholder-count="4">
+            <span style="width:24px;height:5px;border-radius:3px;background:{{ d.color }};"></span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex:1;padding:8px 24px 150px;">
+        <h1 style="margin:0 0 18px;font-size:28px;font-weight:800;color:#2f2a24;letter-spacing:-.01em;">Your details</h1>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:26px;">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;color:#7a7065;margin-bottom:6px;">Full name</label>
+            <input value="{{ form.name }}" onChange="{{ onName }}" placeholder="Your name" style="width:100%;min-height:52px;border:1.5px solid #e3d8c8;border-radius:13px;background:#fffaf2;padding:0 16px;font-size:16px;font-family:inherit;color:#2f2a24;">
+          </div>
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;color:#7a7065;margin-bottom:6px;">Email</label>
+            <input value="{{ form.email }}" onChange="{{ onEmail }}" placeholder="you@email.com" style="width:100%;min-height:52px;border:1.5px solid #e3d8c8;border-radius:13px;background:#fffaf2;padding:0 16px;font-size:16px;font-family:inherit;color:#2f2a24;">
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+          <h2 style="margin:0;font-size:18px;font-weight:700;color:#2f2a24;">Payment</h2>
+          <span style="font-size:12px;font-weight:600;color:#9a8d79;background:#ece1d0;padding:3px 9px;border-radius:12px;">🔒 Secured</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label style="display:block;font-size:13px;font-weight:700;color:#7a7065;margin-bottom:6px;">Card number</label>
+            <input value="{{ form.card }}" onChange="{{ onCard }}" placeholder="1234  5678  9012  3456" style="width:100%;min-height:52px;border:1.5px solid #e3d8c8;border-radius:13px;background:#fffaf2;padding:0 16px;font-size:16px;font-family:inherit;color:#2f2a24;letter-spacing:.04em;">
+          </div>
+          <div style="display:flex;gap:12px;">
+            <div style="flex:1;">
+              <label style="display:block;font-size:13px;font-weight:700;color:#7a7065;margin-bottom:6px;">Expiry</label>
+              <input value="{{ form.exp }}" onChange="{{ onExp }}" placeholder="MM / YY" style="width:100%;min-height:52px;border:1.5px solid #e3d8c8;border-radius:13px;background:#fffaf2;padding:0 16px;font-size:16px;font-family:inherit;color:#2f2a24;">
+            </div>
+            <div style="flex:1;">
+              <label style="display:block;font-size:13px;font-weight:700;color:#7a7065;margin-bottom:6px;">CVC</label>
+              <input value="{{ form.cvc }}" onChange="{{ onCvc }}" placeholder="123" style="width:100%;min-height:52px;border:1.5px solid #e3d8c8;border-radius:13px;background:#fffaf2;padding:0 16px;font-size:16px;font-family:inherit;color:#2f2a24;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;pointer-events:none;">
+        <div style="width:100%;max-width:480px;padding:16px 22px 22px;background:linear-gradient(to top,#f7f1e8 78%,rgba(247,241,232,0));pointer-events:auto;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 4px;">
+            <span style="font-size:15px;color:#5d544a;">{{ priceMonth }} to {{ selectedClub.name }}</span>
+            <span style="font-size:15px;font-weight:800;color:#2f2a24;">{{ priceAmt }}</span>
+          </div>
+          <sc-if value="{{ canSubmit }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ toConfirm }}" style="width:100%;min-height:58px;border:none;border-radius:14px;background:var(--accent,#c2603f);color:#fff7ee;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(194,96,63,.32);">Begin sponsorship</button>
+          </sc-if>
+          <sc-if value="{{ cannotSubmit }}" hint-placeholder-val="{{ true }}">
+            <button disabled style="width:100%;min-height:58px;border:none;border-radius:14px;background:#e0d3c0;color:#a99c88;font-size:18px;font-weight:700;font-family:inherit;cursor:not-allowed;">Begin sponsorship</button>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- ============ CONFIRM ============ -->
+    <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;min-height:100vh;background:var(--accent,#c2603f);">
+      <div style="flex:1;padding:60px 28px 40px;display:flex;flex-direction:column;">
+        <div style="width:66px;height:66px;border-radius:50%;background:#fff7ee;display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:26px;">🤍</div>
+        <div style="font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f4c9b8;margin-bottom:12px;">It's done</div>
+        <h1 style="margin:0 0 22px;font-size:32px;line-height:1.18;font-weight:800;color:#fff7ee;letter-spacing:-.01em;">You're now sponsoring {{ selectedClub.name }}.</h1>
+        <p style="margin:0 0 26px;font-size:18px;line-height:1.6;color:#fbe7dd;">Starting this month, you're part of what happens in {{ selectedClub.location }} — the club nights, the long conversations, the kids who keep coming back because someone finally kept coming back for them.</p>
+        <p style="margin:0;font-size:18px;line-height:1.6;color:#fbe7dd;">You'll hear how it's going, in their words. Thank you for standing with them.</p>
+
+        <div style="margin-top:auto;padding-top:36px;">
+          <div style="background:rgba(255,247,238,.14);border:1px solid rgba(255,247,238,.28);border-radius:16px;padding:18px 20px;backdrop-filter:blur(2px);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <span style="font-size:15px;color:#fbe7dd;">Your sponsorship</span>
+              <span style="font-size:16px;font-weight:800;color:#fff7ee;">{{ priceMonth }}</span>
+            </div>
+            <div style="height:1px;background:rgba(255,247,238,.22);margin-bottom:12px;"></div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#fbe7dd;">Your first letter from {{ selectedClub.name }} arrives this season. A receipt is on its way to your email.</p>
+          </div>
+          <button onClick="{{ restart }}" style="width:100%;min-height:54px;margin-top:16px;border:1.5px solid rgba(255,247,238,.5);border-radius:14px;background:transparent;color:#fff7ee;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;">Back to clubs</button>
+          <div style="display:flex;justify-content:center;margin-top:22px;"><img src="uploads/pasted-1782883467778-0.png" alt="Young Life" style="height:52px;width:auto;background:#fff7ee;padding:10px 18px;border-radius:14px;display:block;"></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:[&quot;#c2603f&quot;,&quot;#a94e30&quot;,&quot;#f0d9cd&quot;],&quot;options&quot;:[[&quot;#c2603f&quot;,&quot;#a94e30&quot;,&quot;#f0d9cd&quot;],[&quot;#b5553a&quot;,&quot;#943f28&quot;,&quot;#eed4c6&quot;],[&quot;#a8584e&quot;,&quot;#8a4239&quot;,&quot;#efd6cf&quot;],[&quot;#bf6b3a&quot;,&quot;#9c5126&quot;,&quot;#f1dcc8&quot;]],&quot;tsType&quot;:&quot;string[]&quot;,&quot;section&quot;:&quot;Style&quot;,&quot;label&quot;:&quot;Accent palette&quot;},&quot;monthlyAmount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:50,&quot;min&quot;:10,&quot;max&quot;:250,&quot;step&quot;:5,&quot;unit&quot;:&quot;$&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Offer&quot;,&quot;label&quot;:&quot;Monthly amount&quot;},&quot;capacityDisplay&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;always&quot;,&quot;options&quot;:[&quot;always&quot;,&quot;near&quot;,&quot;hidden&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Offer&quot;,&quot;label&quot;:&quot;Show sponsor spots&quot;}}">
+class Component extends DCLogic {
+  state = {
+    step: 'browse',
+    filter: 'all',
+    selectedId: 'jinotega',
+    form: { name: '', email: '', card: '', exp: '', cvc: '' },
+  };
+
+  TEAM_PHOTOS = [
+    'uploads/pasted-1782882923189-0.png',
+    'uploads/pasted-1782882939557-0.png',
+    'uploads/pasted-1782882950194-0.png',
+  ];
+
+  CLUBS = [
+    {
+      id: 'jinotega', mapX: 40, mapY: 86, name: 'Jinotega', location: 'Jinotega, Nicaragua',
+      exactLocation: 'Jinotega department, northern highlands', regionTag: 'North Nicaragua',
+      coords: '13.09°N · 85.99°W', size: 45, goal: 10, filled: 4,
+      photo: 'uploads/pasted-1782882364282-0.png',
+      photoLabel: 'photo — Jinotega club',
+      story: 'Up in the coffee highlands, club night is the highlight of the week. Kids walk in from the surrounding hills to a room where someone is genuinely glad they came — known, fed, and cheered for.',
+      team: [
+        { name: 'Eduardo', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'María José', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Josué', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Keyling', kidAge: 15, kidPhoto: 'uploads/pasted-1782882536724-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Keyling first came because a friend dragged her along. A year later she is the one bringing friends, and the first to set up chairs. (A sample story, representative of kids at this club.)',
+    },
+    {
+      id: 'sanrafael', mapX: 22, mapY: 61, name: 'San Rafael', location: 'San Rafael del Norte, Nicaragua',
+      exactLocation: 'San Rafael del Norte, Jinotega department', regionTag: 'North Nicaragua',
+      coords: '13.21°N · 86.11°W', size: 38, goal: 10, filled: 5,
+      photo: 'uploads/pasted-1782882402294-0.png',
+      photoLabel: 'photo — San Rafael club',
+      story: 'A small mountain town with a brand-new club finding its feet. The same faces show up every week, and the room keeps growing.',
+      team: [
+        { name: 'Wilmer', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'Heydi', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Bayardo', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Brayan', kidAge: 14, kidPhoto: 'uploads/pasted-1782882550018-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Brayan was the quiet one in the back for months. Now he runs the games and knows everyone by name. (A sample story, representative of kids at this club.)',
+    },
+    {
+      id: 'laconcordia', mapX: 15, mapY: 68, name: 'La Concordia', location: 'La Concordia, Nicaragua',
+      exactLocation: 'La Concordia, Jinotega department', regionTag: 'North Nicaragua',
+      coords: '13.18°N · 86.16°W', size: 32, goal: 10, filled: 3,
+      photo: 'uploads/pasted-1782882437528-0.png',
+      photoLabel: 'photo — La Concordia club',
+      story: 'A farming community where most kids work alongside school. Club is the one evening that belongs to them.',
+      team: [
+        { name: 'Massiel', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'Yader', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Tania', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Genesis', kidAge: 16, kidPhoto: 'uploads/pasted-1782882574807-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Genesis walks an hour each way to get to club. She says it is the one place she feels fully known. (A sample story, representative of kids at this club.)',
+    },
+    {
+      id: 'yali', mapX: 12, mapY: 41, name: 'Yalí', location: 'San Sebastián de Yalí, Nicaragua',
+      exactLocation: 'San Sebastián de Yalí, Jinotega department', regionTag: 'North Nicaragua',
+      coords: '13.30°N · 86.18°W', size: 41, goal: 10, filled: 2,
+      photo: 'uploads/pasted-1782882463847-0.png',
+      photoLabel: 'photo — Yalí club',
+      story: 'High in the hills, a faithful team gathers kids who would otherwise have nowhere to be on a weeknight.',
+      team: [
+        { name: 'Norlan', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'Scarleth', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Gerald', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Anderson', kidAge: 13, kidPhoto: 'uploads/pasted-1782882625119-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Anderson started coming for the soccer and stayed for the leaders who actually listen. (A sample story, representative of kids at this club.)',
+    },
+    {
+      id: 'pantasma', mapX: 62, mapY: 20, name: 'Pantasma', location: 'San José de Pantasma, Nicaragua',
+      exactLocation: 'Pantasma valley, Jinotega department', regionTag: 'North Nicaragua',
+      coords: '13.43°N · 85.96°W', size: 36, goal: 10, filled: 3,
+      photo: 'uploads/pasted-1782882487543-0.png',
+      photoLabel: 'photo — Pantasma club',
+      story: 'A wide green valley with kids spread far apart. Club night is where the whole community feels close again.',
+      team: [
+        { name: 'Elvin', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'Yamileth', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Franklin', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Maykeling', kidAge: 15, kidPhoto: 'uploads/pasted-1782882665054-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Maykeling brought her three younger cousins to club. Now all four are regulars. (A sample story, representative of kids at this club.)',
+    },
+    {
+      id: 'elcua', mapX: 86, mapY: 25, name: 'El Cuá', location: 'El Cuá, Nicaragua',
+      exactLocation: 'El Cuá, Jinotega department', regionTag: 'North Nicaragua',
+      coords: '13.37°N · 85.67°W', size: 30, goal: 10, filled: 2,
+      photo: 'uploads/pasted-1782882437528-0.png',
+      photoLabel: 'photo — El Cuá club',
+      story: 'The newest club on the map, far up a mountain road. A handful of leaders, a lot of hope, and room to grow.',
+      team: [
+        { name: 'Nohelia', role: 'Club Leader', photoLabel: 'photo — leader' },
+        { name: 'Darling', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+        { name: 'Yader', role: 'Volunteer', photoLabel: 'photo — volunteer' },
+      ],
+      kidName: 'Dylan', kidAge: 14, kidPhoto: 'uploads/pasted-1782882685086-0.png', kidPhotoLabel: 'photo — student',
+      kidStory: 'Dylan showed up the very first night and has not missed one since. (A sample story, representative of kids at this club.)',
+    },
+  ];
+
+  go(step) { return () => { this.setState({ step }); window.scrollTo(0, 0); }; }
+
+  renderVals() {
+    const { step, filter, selectedId, form } = this.state;
+
+    const accent = Array.isArray(this.props.accent) ? this.props.accent : ['#c2603f', '#a94e30', '#f0d9cd'];
+    const aMain = accent[0] || '#c2603f';
+    const aDark = accent[1] || '#a94e30';
+    const aSoft = accent[2] || '#f0d9cd';
+    const amount = this.props.monthlyAmount ?? 50;
+    const capMode = this.props.capacityDisplay || 'always';
+    const price = '$' + amount;
+
+    const decorate = (c) => {
+      const remaining = c.goal - c.filled;
+      const frac = Math.min(1, c.filled / c.goal);
+      const showCap = capMode === 'always' ? true : capMode === 'hidden' ? false : frac >= 0.6;
+      return {
+        ...c,
+        remaining,
+        frac,
+        isFull: remaining <= 0,
+        fillPct: Math.round(frac * 100) + '%',
+        tubePx: Math.max(8, Math.round(frac * 132)) + 'px',
+        teamCount: (c.team || []).length,
+        photoCss: c.photo ? `url('${c.photo}')` : 'repeating-linear-gradient(135deg,#e7dcca,#e7dcca 14px,#ddd0ba 14px,#ddd0ba 28px)',
+        kidPhotoCss: c.kidPhoto ? `url('${c.kidPhoto}')` : 'repeating-linear-gradient(135deg,#e7dcca,#e7dcca 14px,#ddd0ba 14px,#ddd0ba 28px)',
+        mapLeft: (c.mapX ?? 50) + '%',
+        mapTop: (c.mapY ?? 50) + '%',
+        team: (c.team || []).map((m, i) => ({
+          ...m,
+          photoCss: `url('${this.TEAM_PHOTOS[i % this.TEAM_PHOTOS.length]}')`,
+        })),
+        showCap,
+        onSelect: () => { this.setState({ selectedId: c.id, step: 'club' }); window.scrollTo(0, 0); },
+      };
+    };
+
+    const clubs = this.CLUBS.map(decorate);
+    const selectedClub = decorate(this.CLUBS.find(c => c.id === selectedId) || this.CLUBS[0]);
+
+    const filledTotal = this.CLUBS.reduce((s, c) => s + c.filled, 0);
+    const goalTotal = this.CLUBS.reduce((s, c) => s + c.goal, 0);
+    const totalFrac = Math.min(1, filledTotal / goalTotal);
+
+    const order = ['club', 'commit', 'benefits', 'capture'];
+    void filter;
+    const stepNum = order.indexOf(step) + 1;
+    const steps = order.map((_, i) => ({ color: i < stepNum ? aMain : '#e3d8c8' }));
+
+    const canSubmit = form.name.trim().length > 1 && /.+@.+\..+/.test(form.email) && form.card.replace(/\s/g, '').length >= 12;
+
+    const setF = (k) => (e) => this.setState({ form: { ...this.state.form, [k]: e.target.value } });
+
+    return {
+      isBrowse: step === 'browse',
+      isClub: step === 'club',
+      isCommit: step === 'commit',
+      isBenefits: step === 'benefits',
+      isCapture: step === 'capture',
+      isConfirm: step === 'confirm',
+      selectedClub, clubs, steps,
+      clubCount: this.CLUBS.length,
+      filledTotal, goalTotal, totalRemaining: goalTotal - filledTotal,
+      totalTubePx: Math.max(8, Math.round(totalFrac * 132)) + 'px',
+      aMain, aDark, aSoft,
+      price, priceWord: price + ' a month', priceMonth: price + '/month', priceAmt: price + '.00',
+      form,
+      onName: setF('name'), onEmail: setF('email'), onCard: setF('card'), onExp: setF('exp'), onCvc: setF('cvc'),
+      canSubmit, cannotSubmit: !canSubmit,
+      toBrowse: this.go('browse'),
+      toClub: this.go('club'),
+      toCommit: this.go('commit'),
+      toBenefits: this.go('benefits'),
+      toCapture: this.go('capture'),
+      toConfirm: this.go('confirm'),
+      restart: () => { this.setState({ step: 'browse', form: { name: '', email: '', card: '', exp: '', cvc: '' } }); window.scrollTo(0, 0); },
+    };
+  }
+}
+</script>
+</body>
+</html>
