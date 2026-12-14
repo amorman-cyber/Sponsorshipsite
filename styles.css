@@ -461,6 +461,7 @@ img { max-width: 100%; }
 .payment-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .payment-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--ink); }
 .payment-secure-badge { font-size: 12px; font-weight: 600; color: var(--muted); background: #ece1d0; padding: 3px 9px; border-radius: 12px; }
+.demo-note { margin: -4px 0 14px; font-size: 13px; line-height: 1.4; color: var(--accent-dark); }
 .payment-fields { display: flex; flex-direction: column; gap: 14px; }
 .payment-row { display: flex; gap: 12px; }
 .payment-col { flex: 1; }

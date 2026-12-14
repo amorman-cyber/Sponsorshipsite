@@ -137,11 +137,6 @@ function getSelectedClub() {
 
 function price() { return '$' + CONFIG.monthlyAmount; }
 
-function canSubmit() {
-  const { name, email, card } = state.form;
-  return name.trim().length > 1 && /.+@.+\..+/.test(email) && card.replace(/\s/g, '').length >= 12;
-}
-
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
@@ -415,6 +410,7 @@ function renderCapture() {
           <h2 class="payment-title">Payment</h2>
           <span class="payment-secure-badge">🔒 Secured</span>
         </div>
+        <p class="demo-note">Demo site — no card is charged. You can leave these fields blank.</p>
         <div class="payment-fields">
           <div>
             <label class="field-label" for="f-card">Card number</label>
@@ -438,7 +434,7 @@ function renderCapture() {
         <span class="sticky-footer-label">${price()} to ${esc(c.name)}</span>
         <span class="sticky-footer-amount">${price()}.00</span>
       </div>
-      <button class="btn-primary" data-action="to-confirm"${canSubmit() ? '' : ' disabled'}>Begin sponsorship</button>`, 'tall')}`;
+      <button class="btn-primary" data-action="to-confirm">Begin sponsorship</button>`, 'tall')}`;
 }
 
 function renderConfirm() {
@@ -585,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'to-benefits': goTo('benefits'); break;
       case 'to-capture': goTo('capture'); break;
       case 'to-confirm':
-        if (canSubmit()) goTo('confirm');
+        goTo('confirm');
         break;
       case 'restart':
         state.form = { ...EMPTY_FORM };
@@ -594,13 +590,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Patch only the submit button; a full re-render would steal input focus.
   app.addEventListener('input', (e) => {
     const field = e.target.dataset.field;
-    if (!field) return;
-    state.form[field] = e.target.value;
-    const btn = app.querySelector('[data-action="to-confirm"]');
-    if (btn) btn.disabled = !canSubmit();
+    if (field) state.form[field] = e.target.value;
   });
 
   render();
