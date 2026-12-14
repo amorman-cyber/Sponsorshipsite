@@ -126,6 +126,7 @@ function decorateClub(c) {
     showCap,
     coords: formatCoords(c.lat, c.lng),
     mapsUrl: `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}`,
+    embedUrl: `https://maps.google.com/maps?q=${c.lat},${c.lng}&z=11&output=embed`,
     team: c.team.map((m, i) => ({ ...m, photo: TEAM_PHOTOS[i % TEAM_PHOTOS.length] })),
   };
 }
@@ -291,11 +292,10 @@ function renderClub() {
 
         <div class="kicker-label">Where they meet</div>
         <div class="location-map">
-          <div id="club-location-map" class="leaflet-map"></div>
-          <div class="location-map-coords">${esc(c.coords)}</div>
+          <iframe class="location-iframe" src="${c.embedUrl}" title="Map of ${esc(c.name)} Club" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="location-caption">
-          <span>${esc(c.exactLocation)}</span>
+          <span>${esc(c.exactLocation)} · ${esc(c.coords)}</span>
           <a href="${c.mapsUrl}" target="_blank" rel="noopener">Open in Maps ↗</a>
         </div>
 
@@ -545,14 +545,6 @@ function initRegionalMap() {
   });
 }
 
-function initClubMap(club) {
-  const el = document.getElementById('club-location-map');
-  if (!el || !window.L) return;
-  const map = createMap(el);
-  map.setView([club.lat, club.lng], 12);
-  L.marker([club.lat, club.lng], { icon: pinIcon({ size: 28, dotSize: 10 }), title: club.name }).addTo(map);
-}
-
 /* ---------- render + events ---------- */
 const SCREENS = {
   browse: renderBrowse,
@@ -570,7 +562,6 @@ function render() {
   app.dataset.screen = state.step;
   window.scrollTo(0, 0);
   if (state.step === 'browse') initRegionalMap();
-  else if (state.step === 'club') initClubMap(getSelectedClub());
 }
 
 function goTo(step) {
